@@ -1,0 +1,43 @@
+---
+title: "Analyse des `iris`-Datensatzes"
+author:
+  - "Benutzername 1"
+format: html
+execute:
+    echo: true
+---
+
+# Einleitung
+
+In dieser Analyse untersuchen wir den Datensatz `iris`, der zu den bekanntesten Beispieldatensätzen in R gehört. Er enthält Messungen von insgesamt 150 Iris-Blumen, die gleichmäßig auf drei verschiedene Arten verteilt sind: *I. setosa*, *I. versicolor* und *I. virginica*. Für jede Pflanze wurden vier morphologische Merkmale erhoben:
+
+- `Sepal.Length`: Länge des Kelchblatts
+- `Sepal.Width`: Breite des Kelchblatts
+- `Petal.Length`: Länge des Blütenblatts
+- `Petal.Width`: Breite des Blütenblatts
+
+Zusätzlich enthält der Datensatz die Variable `Species`, welche die jeweilige Art der Pflanze angibt. Ziel der Analyse ist es zunächst, einen Überblick über die Daten zu gewinnen und anschließend mögliche Zusammenhänge zwischen den gemessenen Merkmalen zu untersuchen.
+
+Wir laden zunächst den Datensatz und betrachten mit `head()` die ersten Beobachtungen, um einen Eindruck von der Struktur der Daten zu erhalten.
+
+data(iris) head(iris)
+
+Anschließend verwenden wir `summary()`, um deskriptive Statistiken für alle Variablen zu berechnen. Dabei werden unter anderem Minimum, Maximum, Median, Mittelwert, Quartile sowie die Häufigkeiten der einzelnen Arten ausgegeben.
+
+summary(iris)
+
+# Visualisierung und Interpretation
+
+Um den Zusammenhang zwischen der Länge der Kelchblätter (`Sepal.Length`) und der Länge der Blütenblätter (`Petal.Length`) zu untersuchen, erstellen wir ein Streudiagramm.
+
+plot(x = iris$Sepal.Length, y = iris$Petal.Length, pch = 19, xlab = "Sepal.Length", ylab = "Petal.Length" )
+
+Jeder Punkt repräsentiert eine einzelne Pflanze. Die Position eines Punktes ergibt sich aus der gemessenen Kelchblattlänge auf der x-Achse und der Blütenblattlänge auf der y-Achse.
+
+Bereits anhand der Darstellung lässt sich ein positiver Zusammenhang zwischen beiden Merkmalen vermuten: Pflanzen mit längeren Kelchblättern besitzen tendenziell auch längere Blütenblätter. Gleichzeitig fällt auf, dass sich eine Gruppe von Pflanzen mit deutlich kürzeren Blütenblättern klar von den übrigen Beobachtungen abhebt.
+
+Die grafische Darstellung deutet auf eine positive Korrelation zwischen `Sepal.Length` und `Petal.Length` hin. Mit zunehmender Kelchblattlänge steigt im Allgemeinen auch die Blütenblattlänge. Der Zusammenhang erscheint jedoch nicht vollkommen linear, da sich die Beobachtungen in mehrere Gruppen aufteilen.
+
+Insbesondere ist eine deutlich abgegrenzte Punktwolke mit vergleichsweise kurzen Blütenblättern erkennbar. Dies legt die Vermutung nahe, dass diese Pflanzen einer anderen Art angehören als die übrigen Beobachtungen. Da der Datensatz Informationen über die Pflanzenart enthält, kann diese Vermutung in einer weiterführenden Analyse überprüft werden, beispielsweise durch eine farbliche Kennzeichnung der Arten im Streudiagramm oder durch gruppenspezifische statistische Auswertungen.
+
+In folgenden Analysen soll daher untersucht werden, inwieweit sich die drei Iris-Arten anhand ihrer morphologischen Merkmale unterscheiden und welche Variablen besonders gut zur Unterscheidung der Arten geeignet sind.
